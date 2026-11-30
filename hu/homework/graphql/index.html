@@ -2296,6 +2296,7 @@ Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!</p>
 <div class="admonition note">
 <p>A lapozhatóság rendkívül fontos tulajdonság lesz, amikor nagyméretű adatbázisokból kérünk le adatokat, hiszen teljes táblák elküldése és feldolgozása sem szerencsés. Ehelyett gyakori megoldás, hogy például 10-esével kéri le a kliens az adatokat és a következő oldalra navigálva kéri csak le a következő 10-et.</p>
 <p>A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination</a></p>
+<p>(Ez az 1. feladat <code>orders</code> lekérdezésének válaszát is megváltoztatja: miután a <code>GetOrders</code> lapozható lett, a mezőket az <code>edges { node { ... } }</code> blokkon belül kell lekérni, különben a szerver hibát ad, hogy a mező nem létezik az <code>OrdersConnection</code> típuson.)</p>
 <p>A sorbarendezés dokumentációját pedig ott találod: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting</a></p>
 <p>A válasz formátuma az alábbi legyen: </p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -2346,8 +2347,8 @@ Az 3. feladat első és második részében található lekérdezéseket mentsd 
           </path>
         </svg>
       </span>
-      <span title="2026. szeptember 9. 14:18:54">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. szeptember 9. 14:18:54 CEST"><span class="timeago" datetime="2026-09-09T14:18:54+02:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. szeptember 9. 14:18:54 CEST">2026-09-09</span>
+      <span title="2026. november 30. 11:44:50">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. november 30. 11:44:50 CET"><span class="timeago" datetime="2026-11-30T11:44:50+01:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. november 30. 11:44:50 CET">2026-11-30</span>
       </span>
     </span>
 

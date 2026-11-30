@@ -2185,6 +2185,7 @@ The response to the query should arrive in the format below!</p>
 <div class="admonition note">
 <p>Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.</p>
 <p>The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination</a></p>
+<p>(This also changes the response of the <code>orders</code> query from Exercise 1: once <code>GetOrders</code> is paginated, the fields must be requested inside <code>edges { node { ... } }</code>, otherwise the server returns an error saying the field does not exist on <code>OrdersConnection</code>.)</p>
 <p>The documentation for sorting can be found here: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting</a></p>
 <p><code>json
     {
@@ -2232,8 +2233,8 @@ Save the queries from parts 1 and 2 of task 3 as <code>q3_1.txt</code> and <code
           </path>
         </svg>
       </span>
-      <span title="September 9, 2026 14:18:54">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="September 9, 2026 14:18:54 CEST"><span class="timeago" datetime="2026-09-09T14:18:54+02:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="September 9, 2026 14:18:54 CEST">2026-09-09</span>
+      <span title="November 30, 2026 11:44:50">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="November 30, 2026 11:44:50 CET"><span class="timeago" datetime="2026-11-30T11:44:50+01:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 30, 2026 11:44:50 CET">2026-11-30</span>
       </span>
     </span>
 
