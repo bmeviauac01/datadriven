@@ -31,9 +31,9 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 
 1. Vedd fel a következő NuGet csomagokat a zárójelben látható verziókkal:
 
-- HotChocolate.AspNetCore (14.1.0)
-- HotChocolate.Data (14.1.0)
-- HotChocolate.Data.EntityFramework (14.1.0)
+- HotChocolate.AspNetCore (16.7.7)
+- HotChocolate.Data (16.7.7)
+- HotChocolate.Data.EntityFramework (16.7.7)
 
 1. A belépési pontba (`Program.cs`) regisztráld be a GraphQLServer szolgáltatást az alábbi kód segítségével:
 (itt három dolog történik: beregisztráljuk a GraphQLServer szolgáltatást, az `AdatvezDBContext`-t, hogy injektálható legyen, valamint a `Query` osztályt, mint lekérdezések végpontjaiként funkcionáló osztályt)
@@ -55,7 +55,7 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
     });
     ```
 
-1. Indítsd el az alkalmazást és navigálj a `http://localhost:5000/graphql/` oldalra. Itt láthatod a Banana Cake Pop nevű interaktív eszközt, amivel lehetséges lekérdezések és mutációk futtatás, a séma megtekintése, valamint az API-hoz tartozó dokumentációt is lehet böngészni. A lekérdezések tabon a következő kóddal ki tudod próbálni a fenti függvény futását:
+1. Indítsd el az alkalmazást és navigálj a `http://localhost:5000/graphql/` oldalra. Itt láthatod a Nitro nevű interaktív eszközt, amivel lehetséges lekérdezések és mutációk futtatás, a séma megtekintése, valamint az API-hoz tartozó dokumentációt is lehet böngészni. A lekérdezések tabon a következő kóddal ki tudod próbálni a fenti függvény futását:
 
     ```json
     query {
@@ -144,7 +144,7 @@ Nézd meg konzolon az SQL lekérdezés megváltozását. Az implementáció is c
 !!! example "BEADANDÓ"
     A módosított C# forráskódot töltsd fel.
 
-    Emellett készíts egy képernyőképet a Banana Cake Pop felületén készített lekérdezésről és a válaszról, amiben szerepelnek a szükséges adatok. A képet `f1.png` néven mentsd el és add be a megoldásod részeként!
+    Emellett készíts egy képernyőképet a Nitro felületén készített lekérdezésről és a válaszról, amiben szerepelnek a szükséges adatok. A képet `f1.png` néven mentsd el és add be a megoldásod részeként!
 
 ## Feladat 2: Módosítások GrapQL segítségével  (2 pont)
 
@@ -228,7 +228,7 @@ A megrendelés csak a termékek neveit és a kívánt darabszámait fogja majd v
 !!! example "BEADANDÓ"
     A módosított C# forráskódot töltsd fel.
 
-    Emellett készíts egy képernyőképet, amelyben a módosításokat futtattad a Banana Cake Pop felületén. A képet `f2.png` néven mentsd el és add be a megoldásod részeként!
+    Emellett készíts egy képernyőképet, amelyben a módosításokat futtattad a Nitro felületén. A képet `f2.png` néven mentsd el és add be a megoldásod részeként!
 
 
 !!! danger "MÉG NEM VÉGEZTÉL"
@@ -267,7 +267,7 @@ A megoldás leadásakor a lekérdezést is le kell adnod `q3_1.txt` fájlban, ah
         Ennek nagyon nagy előnye, hogy nem kell implementálni az összes fajta szűrést, ami előjöhet az API használói közt.
         Ehelyett rájuk van bízva, hogy mi szerint szeretnének szűrni a GraphQL nyelv ezt támogatja, a Hot Chocolate pedig a kliens által kért formátum és feltételekkel szűrve fogja előállítani a választ.
         
-        Lehetőség van továbbá egyedi szűrőfeltételeket is létrehozni, melyekről bővebben itt olvashatsz: https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering
+        Lehetőség van továbbá egyedi szűrőfeltételeket is létrehozni, melyekről bővebben itt olvashatsz: https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering
 
 1. A második feladatod a rendezés és a lapozhatóság hozzáadása a `GetOrders` függvényhez. A `GetOrders` függvényt annotáld a megfelelő attribútumokkal, majd a GraphQL regisztrálásakor állítsd be a sorbarendezés és rendezés lehetőségeit. A kipróbáláshoz a lekérdezést módosítani kell, a lekérdezés összeállítása is a feladat része.
 A megoldás leadásakor a lekérdezést is le kell adnod `q3_2.txt` fájlban, ahol a lekérdezés 2 darab `Order`-t tartalmaz (lapozás következtében) és `id` alapján csökkenő sorrendben tenned őket.
@@ -276,11 +276,13 @@ Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!
     !!! note ""
         A lapozhatóság rendkívül fontos tulajdonság lesz, amikor nagyméretű adatbázisokból kérünk le adatokat, hiszen teljes táblák elküldése és feldolgozása sem szerencsés. Ehelyett gyakori megoldás, hogy például 10-esével kéri le a kliens az adatokat és a következő oldalra navigálva kéri csak le a következő 10-et.
 
-        A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination
+        A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination
 
         (Ez az 1. feladat `orders` lekérdezésének válaszát is megváltoztatja: miután a `GetOrders` lapozható lett, a mezőket az `edges { node { ... } }` blokkon belül kell lekérni, különben a szerver hibát ad, hogy a mező nem létezik az `OrdersConnection` típuson.)
 
-        A sorbarendezés dokumentációját pedig ott találod: https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting
+        Ha több attribútumot is használsz ugyanazon a függvényen, a Hot Chocolate 16 ezt a sorrendet követeli meg: `[UsePaging]`, `[UseProjection]`, `[UseFiltering]`, `[UseSorting]`. Más sorrend esetén az alkalmazás indulásakor hibát kapsz (HC0100).
+
+        A sorbarendezés dokumentációját pedig ott találod: https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting
 
         A válasz formátuma az alábbi legyen: 
     

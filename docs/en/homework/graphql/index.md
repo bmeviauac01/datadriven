@@ -29,9 +29,9 @@ To do this, we will first add the necessary packages, expose endpoints, and crea
 
 1. Add the following NuGet packages with the versions specified in parentheses:
 
-- HotChocolate.AspNetCore (14.1.0)
-- HotChocolate.Data (14.1.0)
-- HotChocolate.Data.EntityFramework (14.1.0)
+- HotChocolate.AspNetCore (16.7.7)
+- HotChocolate.Data (16.7.7)
+- HotChocolate.Data.EntityFramework (16.7.7)
 
 1. In the entry point of the application (`Program.cs`), register the GraphQLServer service using the following code:  
 (here, three things happen: the GraphQLServer service is registered, the `AdatvezDbContext` is registered for injection, and the `Query` class is registered to serve as the query endpoints.)
@@ -54,7 +54,7 @@ app.UseEndpoints(endpoints =>
 ```
 
 1. Start the application and navigate to `http://localhost:5000/graphql/`.
-Here, you will see an interactive tool called Banana Cake Pop, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
+Here, you will see an interactive tool called Nitro, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
 In the queries tab, you can test the execution of the above function with the following code:
 
 ```json
@@ -140,7 +140,7 @@ Look at the change in the SQL query in the console. The implementation can also 
 !!! example "SUBMISSION"
     Upload the modified C# source code.
 
-    Additionally, take a screenshot of the query and response created in the Banana Cake Pop interface, showing the required data. Save the screenshot as `f1.png` and include it as part of your solution!
+    Additionally, take a screenshot of the query and response created in the Nitro interface, showing the required data. Save the screenshot as `f1.png` and include it as part of your solution!
 
 ## Exercise 2: Data manipulation using GrapQL (2 points)
 
@@ -224,7 +224,7 @@ Example "SUBMISSION"
 
     Upload the modified C# source code.
 
-    Additionally, take a screenshot where you have executed the modifications using the Banana Cake Pop interface. Save the image as `f2.png` and include it as part of your solution!
+    Additionally, take a screenshot where you have executed the modifications using the Nitro interface. Save the image as `f2.png` and include it as part of your solution!
 
 !!! danger "YOU HAVE NOT FINISHED YET"
     After pushing your code to the `solution` branch, create a PR and assign your lab instructor to it! (more details: on the [assignment submission](../GitHub.md) page)
@@ -264,7 +264,7 @@ In the following tasks, you will need to come up with the query and the correspo
         The great advantage of this approach is that we do not need to implement all possible filtering scenarios that could arise among API users.
         Instead, it is left to the users to specify how they want to filter, and the GraphQL language supports this. Hot Chocolate will generate the response filtered based on the format and conditions requested by the client.
         
-        Furthermore, it is possible to create custom filtering conditions, which you can read more about here: https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering
+        Furthermore, it is possible to create custom filtering conditions, which you can read more about here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering
 
 1. Your second task is to add sorting and pagination to the `GetOrders` function. Annotate the `GetOrders` function with the appropriate attributes, then set up the sorting and pagination options when registering GraphQL. To test it, you will need to modify the query, and constructing the query is also part of the task.
 When submitting the solution, you must also submit the query in the `q3_2.txt` file, where the query contains 2 `Order` items (due to pagination) and sorts them in descending order by `id`.
@@ -273,11 +273,13 @@ The response to the query should arrive in the format below!
 !!! note ""
     Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.
 
-    The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination
+    The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination
 
     (This also changes the response of the `orders` query from Exercise 1: once `GetOrders` is paginated, the fields must be requested inside `edges { node { ... } }`, otherwise the server returns an error saying the field does not exist on `OrdersConnection`.)
 
-    The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting
+    When combining the attributes on one method, Hot Chocolate 16 requires this order: `[UsePaging]`, `[UseProjection]`, `[UseFiltering]`, `[UseSorting]`. A different order results in an error (HC0100) when the application starts.
+
+    The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting
 
     ```json
         {
