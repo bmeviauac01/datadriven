@@ -1938,11 +1938,11 @@ To do this, we will first add the necessary packages, expose endpoints, and crea
 <p>Add the following NuGet packages with the versions specified in parentheses:</p>
 </li>
 <li>
-<p>HotChocolate.AspNetCore (14.1.0)</p>
+<p>HotChocolate.AspNetCore (16.7.7)</p>
 </li>
-<li>HotChocolate.Data (14.1.0)</li>
+<li>HotChocolate.Data (16.7.7)</li>
 <li>
-<p>HotChocolate.Data.EntityFramework (14.1.0)</p>
+<p>HotChocolate.Data.EntityFramework (16.7.7)</p>
 </li>
 <li>
 <p>In the entry point of the application (<code>Program.cs</code>), register the GraphQLServer service using the following code:<br>
@@ -1965,7 +1965,7 @@ To do this, we will first add the necessary packages, expose endpoints, and crea
 </code></pre></div>
 <ol>
 <li>Start the application and navigate to <code>http://localhost:5000/graphql/</code>.
-Here, you will see an interactive tool called Banana Cake Pop, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
+Here, you will see an interactive tool called Nitro, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
 In the queries tab, you can test the execution of the above function with the following code:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
@@ -2053,7 +2053,7 @@ In the queries tab, you can test the execution of the above function with the fo
 <div class="admonition example">
 <p class="admonition-title">SUBMISSION</p>
 <p>Upload the modified C# source code.</p>
-<p>Additionally, take a screenshot of the query and response created in the Banana Cake Pop interface, showing the required data. Save the screenshot as <code>f1.png</code> and include it as part of your solution!</p>
+<p>Additionally, take a screenshot of the query and response created in the Nitro interface, showing the required data. Save the screenshot as <code>f1.png</code> and include it as part of your solution!</p>
 </div>
 <h2 id="exercise-2-data-manipulation-using-grapql-2-points">Exercise 2: Data manipulation using GrapQL (2 points)<a class="headerlink" href="#exercise-2-data-manipulation-using-grapql-2-points" title="Permanent link">¶</a></h2>
 <p>GraphQL is not only used for querying data but also for modifications. In the following tasks, the goal is to practice data manipulation.<br>
@@ -2138,7 +2138,7 @@ The mutation will only expect the product names and their desired quantities as 
 <p>Example "SUBMISSION"</p>
 <div class="highlight"><pre><span></span><code>Upload the modified C# source code.
 
-Additionally, take a screenshot where you have executed the modifications using the Banana Cake Pop interface. Save the image as `f2.png` and include it as part of your solution!
+Additionally, take a screenshot where you have executed the modifications using the Nitro interface. Save the image as `f2.png` and include it as part of your solution!
 </code></pre></div>
 <div class="admonition danger">
 <p class="admonition-title">YOU HAVE NOT FINISHED YET</p>
@@ -2173,7 +2173,7 @@ Here, according to the schema, we need to specify which values we want to filter
 </code></pre></div>
 The great advantage of this approach is that we do not need to implement all possible filtering scenarios that could arise among API users.
 Instead, it is left to the users to specify how they want to filter, and the GraphQL language supports this. Hot Chocolate will generate the response filtered based on the format and conditions requested by the client.<p></p>
-<p>Furthermore, it is possible to create custom filtering conditions, which you can read more about here: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering">https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering</a></p>
+<p>Furthermore, it is possible to create custom filtering conditions, which you can read more about here: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering">https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering</a></p>
 </div>
 </li>
 <li>
@@ -2184,9 +2184,10 @@ The response to the query should arrive in the format below!</p>
 </ol>
 <div class="admonition note">
 <p>Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.</p>
-<p>The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination</a></p>
+<p>The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination</a></p>
 <p>(This also changes the response of the <code>orders</code> query from Exercise 1: once <code>GetOrders</code> is paginated, the fields must be requested inside <code>edges { node { ... } }</code>, otherwise the server returns an error saying the field does not exist on <code>OrdersConnection</code>.)</p>
-<p>The documentation for sorting can be found here: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting</a></p>
+<p>When combining the attributes on one method, Hot Chocolate 16 requires this order: <code>[UsePaging]</code>, <code>[UseProjection]</code>, <code>[UseFiltering]</code>, <code>[UseSorting]</code>. A different order results in an error (HC0100) when the application starts.</p>
+<p>The documentation for sorting can be found here: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting</a></p>
 <p><code>json
     {
         "data": {
@@ -2233,8 +2234,8 @@ Save the queries from parts 1 and 2 of task 3 as <code>q3_1.txt</code> and <code
           </path>
         </svg>
       </span>
-      <span title="November 30, 2026 11:44:50">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="November 30, 2026 11:44:50 CET"><span class="timeago" datetime="2026-11-30T11:44:50+01:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 30, 2026 11:44:50 CET">2026-11-30</span>
+      <span title="November 30, 2026 12:50:01">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="November 30, 2026 12:50:01 CET"><span class="timeago" datetime="2026-11-30T12:50:01+01:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 30, 2026 12:50:01 CET">2026-11-30</span>
       </span>
     </span>
 

@@ -2051,11 +2051,11 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 <p>Vedd fel a következő NuGet csomagokat a zárójelben látható verziókkal:</p>
 </li>
 <li>
-<p>HotChocolate.AspNetCore (14.1.0)</p>
+<p>HotChocolate.AspNetCore (16.7.7)</p>
 </li>
-<li>HotChocolate.Data (14.1.0)</li>
+<li>HotChocolate.Data (16.7.7)</li>
 <li>
-<p>HotChocolate.Data.EntityFramework (14.1.0)</p>
+<p>HotChocolate.Data.EntityFramework (16.7.7)</p>
 </li>
 <li>
 <p>A belépési pontba (<code>Program.cs</code>) regisztráld be a GraphQLServer szolgáltatást az alábbi kód segítségével:
@@ -2076,7 +2076,7 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 </code></pre></div>
 </li>
 <li>
-<p>Indítsd el az alkalmazást és navigálj a <code>http://localhost:5000/graphql/</code> oldalra. Itt láthatod a Banana Cake Pop nevű interaktív eszközt, amivel lehetséges lekérdezések és mutációk futtatás, a séma megtekintése, valamint az API-hoz tartozó dokumentációt is lehet böngészni. A lekérdezések tabon a következő kóddal ki tudod próbálni a fenti függvény futását:</p>
+<p>Indítsd el az alkalmazást és navigálj a <code>http://localhost:5000/graphql/</code> oldalra. Itt láthatod a Nitro nevű interaktív eszközt, amivel lehetséges lekérdezések és mutációk futtatás, a séma megtekintése, valamint az API-hoz tartozó dokumentációt is lehet böngészni. A lekérdezések tabon a következő kóddal ki tudod próbálni a fenti függvény futását:</p>
 <div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kc">na</span><span class="err">me</span>
@@ -2172,7 +2172,7 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 <div class="admonition example">
 <p class="admonition-title">BEADANDÓ</p>
 <p>A módosított C# forráskódot töltsd fel.</p>
-<p>Emellett készíts egy képernyőképet a Banana Cake Pop felületén készített lekérdezésről és a válaszról, amiben szerepelnek a szükséges adatok. A képet <code>f1.png</code> néven mentsd el és add be a megoldásod részeként!</p>
+<p>Emellett készíts egy képernyőképet a Nitro felületén készített lekérdezésről és a válaszról, amiben szerepelnek a szükséges adatok. A képet <code>f1.png</code> néven mentsd el és add be a megoldásod részeként!</p>
 </div>
 <h2 id="feladat-2-modositasok-grapql-segitsegevel-2-pont">Feladat 2: Módosítások GrapQL segítségével  (2 pont)<a class="headerlink" href="#feladat-2-modositasok-grapql-segitsegevel-2-pont" title="Permanent link">¶</a></h2>
 <p>Természetesen a GraphQL nem csak adatok lekérdezésére, hanem módosításokra is használható. A következő feladatokban a cél, hogy adatmanipulációkat gyakoroljunk.
@@ -2252,7 +2252,7 @@ A megrendelés csak a termékek neveit és a kívánt darabszámait fogja majd v
 <div class="admonition example">
 <p class="admonition-title">BEADANDÓ</p>
 <p>A módosított C# forráskódot töltsd fel.</p>
-<p>Emellett készíts egy képernyőképet, amelyben a módosításokat futtattad a Banana Cake Pop felületén. A képet <code>f2.png</code> néven mentsd el és add be a megoldásod részeként!</p>
+<p>Emellett készíts egy képernyőképet, amelyben a módosításokat futtattad a Nitro felületén. A képet <code>f2.png</code> néven mentsd el és add be a megoldásod részeként!</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">MÉG NEM VÉGEZTÉL</p>
@@ -2286,7 +2286,7 @@ Itt a séma szerint kell megadni, hogy melyik értékekre szűrünk, szeretnénk
 </code></pre></div>
 Ennek nagyon nagy előnye, hogy nem kell implementálni az összes fajta szűrést, ami előjöhet az API használói közt.
 Ehelyett rájuk van bízva, hogy mi szerint szeretnének szűrni a GraphQL nyelv ezt támogatja, a Hot Chocolate pedig a kliens által kért formátum és feltételekkel szűrve fogja előállítani a választ.<p></p>
-<p>Lehetőség van továbbá egyedi szűrőfeltételeket is létrehozni, melyekről bővebben itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering">https://chillicream.com/docs/hotchocolate/v14/fetching-data/filtering</a></p>
+<p>Lehetőség van továbbá egyedi szűrőfeltételeket is létrehozni, melyekről bővebben itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering">https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering</a></p>
 </div>
 </li>
 <li>
@@ -2295,9 +2295,10 @@ A megoldás leadásakor a lekérdezést is le kell adnod <code>q3_2.txt</code> f
 Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!</p>
 <div class="admonition note">
 <p>A lapozhatóság rendkívül fontos tulajdonság lesz, amikor nagyméretű adatbázisokból kérünk le adatokat, hiszen teljes táblák elküldése és feldolgozása sem szerencsés. Ehelyett gyakori megoldás, hogy például 10-esével kéri le a kliens az adatokat és a következő oldalra navigálva kéri csak le a következő 10-et.</p>
-<p>A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination</a></p>
+<p>A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination</a></p>
 <p>(Ez az 1. feladat <code>orders</code> lekérdezésének válaszát is megváltoztatja: miután a <code>GetOrders</code> lapozható lett, a mezőket az <code>edges { node { ... } }</code> blokkon belül kell lekérni, különben a szerver hibát ad, hogy a mező nem létezik az <code>OrdersConnection</code> típuson.)</p>
-<p>A sorbarendezés dokumentációját pedig ott találod: <a href="https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting</a></p>
+<p>Ha több attribútumot is használsz ugyanazon a függvényen, a Hot Chocolate 16 ezt a sorrendet követeli meg: <code>[UsePaging]</code>, <code>[UseProjection]</code>, <code>[UseFiltering]</code>, <code>[UseSorting]</code>. Más sorrend esetén az alkalmazás indulásakor hibát kapsz (HC0100).</p>
+<p>A sorbarendezés dokumentációját pedig ott találod: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting</a></p>
 <p>A válasz formátuma az alábbi legyen: </p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -2347,8 +2348,8 @@ Az 3. feladat első és második részében található lekérdezéseket mentsd 
           </path>
         </svg>
       </span>
-      <span title="2026. november 30. 11:44:50">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. november 30. 11:44:50 CET"><span class="timeago" datetime="2026-11-30T11:44:50+01:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. november 30. 11:44:50 CET">2026-11-30</span>
+      <span title="2026. november 30. 12:50:01">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. november 30. 12:50:01 CET"><span class="timeago" datetime="2026-11-30T12:50:01+01:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. november 30. 12:50:01 CET">2026-11-30</span>
       </span>
     </span>
 
