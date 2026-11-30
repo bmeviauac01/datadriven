@@ -275,6 +275,8 @@ The response to the query should arrive in the format below!
 
     The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination
 
+    (This also changes the response of the `orders` query from Exercise 1: once `GetOrders` is paginated, the fields must be requested inside `edges { node { ... } }`, otherwise the server returns an error saying the field does not exist on `OrdersConnection`.)
+
     The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting
 
     ```json

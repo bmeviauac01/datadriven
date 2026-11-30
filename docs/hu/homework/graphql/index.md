@@ -278,6 +278,8 @@ Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!
 
         A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: https://chillicream.com/docs/hotchocolate/v14/fetching-data/pagination
 
+        (Ez az 1. feladat `orders` lekérdezésének válaszát is megváltoztatja: miután a `GetOrders` lapozható lett, a mezőket az `edges { node { ... } }` blokkon belül kell lekérni, különben a szerver hibát ad, hogy a mező nem létezik az `OrdersConnection` típuson.)
+
         A sorbarendezés dokumentációját pedig ott találod: https://chillicream.com/docs/hotchocolate/v14/fetching-data/sorting
 
         A válasz formátuma az alábbi legyen: 
