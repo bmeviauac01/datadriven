@@ -131,7 +131,7 @@ builder.Services
     .AddGraphQLServer()
     .RegisterDbContextFactory<AdatvezDbContext>()
     .AddQueryType<Query>()
-    //új sor:
+    // New line:
     .AddProjections(); 
 ```
 
@@ -142,7 +142,7 @@ Look at the change in the SQL query in the console. The implementation can also 
 
     Additionally, take a screenshot of the query and response created in the Banana Cake Pop interface, showing the required data. Save the screenshot as `f1.png` and include it as part of your solution!
 
-## Exercise 2: Data manipulation using GrapQL (2 points)
+## Exercise 2: Data manipulation using GraphQL (2 points)
 
 GraphQL is not only used for querying data but also for modifications. In the following tasks, the goal is to practice data manipulation.  
 Data manipulation is performed by a _Mutation_, which is an operation that modifies data, such as creating, updating, or deleting records in the database.
@@ -155,7 +155,7 @@ In the first data manipulation task, you will change the prices of existing prod
 
 1. Register the service using the `.AddMutationType<ProductMutation>()` method, similar to how the `Query` service was registered in the first exercise.
 
-1. The `ProductMutation` class should have a function `IncreaseProductPricesByCategory`, which will make the necessary modifications and return an `IQueryable<Product>`. This will show the new prices. The function should have three parameters: 1) the `AdatvezDBContext`, 2) a `categoryName` string, and 3) a `priceIncrease` double value, which indicates how much the price of the product should increase. The return value should be the collection of modified products. Ensure that the changes are also applied to the database.
+1. The `ProductMutation` class should have a function `IncreaseProductPricesByCategory`, which will make the necessary modifications and return an `IQueryable<Product>`. This will show the new prices. The function should have three parameters: 1) the `AdatvezDbContext`, 2) a `categoryName` string, and 3) a `priceIncrease` double value, which indicates how much the price of the product should increase. The return value should be the collection of modified products. Ensure that the changes are also applied to the database.
 
 1. You can test it with the following example query (the parameter names should match those specified in the example call below: *categoryName*/*priceIncrease*):
 
