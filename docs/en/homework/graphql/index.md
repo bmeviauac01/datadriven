@@ -13,12 +13,15 @@ As preparation, create a new database as described in the [practical material](.
 The starter project uses SQL Server LocalDB, which is only supported on Windows. If you are using macOS or Linux:
 
 1. Set up and start SQL Server by following the [database setup instructions](../index.md#required-tools).
-2. Connect to SQL Server and initialize the database using the `mssql.sql` script.
+
+    For this homework, use the `DBadatvez` key as described below instead of the `DefaultConnection` example on the setup page.
+
+2. Connect to SQL Server, create a database named `adatvez`, and run the `mssql.sql` script against the `adatvez` database.
 3. Configure the connection string by running the following commands in the `src` directory:
 
     ```bash
     dotnet user-secrets init
-    dotnet user-secrets set "ConnectionStrings:DBadatvez" 'Server=localhost,1433;Database=master;User Id=sa;Password=YOUR_PASSWORD;TrustServerCertificate=True;'
+    dotnet user-secrets set "ConnectionStrings:DBadatvez" 'Server=localhost,1433;Database=adatvez;User Id=sa;Password=YOUR_PASSWORD;TrustServerCertificate=True;'
     ```
 
     Adjust the connection details to match your SQL Server configuration. Keep the `DBadatvez` connection string key unchanged, as it is used in `Program.cs`.
@@ -254,10 +257,10 @@ To use Hot Chocolate's built-in filtering capabilities, we need to call `AddFilt
 In the following tasks, you will need to come up with the query and the corresponding .NET implementation. These should be submitted as part of the solution.
 
 1. In the first task, the `productsByCategory` call can be replaced by enabling the built-in filtering for our `GetProducts` function. 
-   Do this, and test it with a query that filters by category names.
-   The code completion will be very helpful in creating the query.
-   When submitting the solution, the query should be submitted in the `q3_1.txt` file, where you need to filter by the `"Building Items"` category.
-   The results should be in the same format as in Exercise 1.8.
+    Do this, and test it with a query that filters by category names.
+    The code completion will be very helpful in creating the query.
+    When submitting the solution, the query should be submitted in the `q3_1.txt` file, where you need to filter by the `"Building Items"` category.
+    The results should be in the same format as in Exercise 1.8.
 
     !!! note ""
         Filtering has a unique syntax.
@@ -280,53 +283,53 @@ In the following tasks, you will need to come up with the query and the correspo
         Furthermore, it is possible to create custom filtering conditions, which you can read more about here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/filtering
 
 1. Your second task is to add sorting and pagination to the `GetOrders` function. Annotate the `GetOrders` function with the appropriate attributes, then set up the sorting and pagination options when registering GraphQL. To test it, you will need to modify the query, and constructing the query is also part of the task.
-When submitting the solution, you must also submit the query in the `q3_2.txt` file, where the query contains 2 `Order` items (due to pagination) and sorts them in descending order by `id`.
-The response to the query should arrive in the format below!
+    When submitting the solution, you must also submit the query in the `q3_2.txt` file, where the query contains 2 `Order` items (due to pagination) and sorts them in descending order by `id`.
+    The response to the query should arrive in the format below!
 
-!!! note ""
-    Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.
+    !!! note ""
+        Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.
 
-    The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination
+        The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination
 
-    (This also changes the response of the `orders` query from Exercise 1: once `GetOrders` is paginated, the fields must be requested inside `edges { node { ... } }`, otherwise the server returns an error saying the field does not exist on `OrdersConnection`.)
+        (This also changes the response of the `orders` query from Exercise 1: once `GetOrders` is paginated, the fields must be requested inside `edges { node { ... } }`, otherwise the server returns an error saying the field does not exist on `OrdersConnection`.)
 
-    When combining the attributes on one method, Hot Chocolate 16 requires this order: `[UsePaging]`, `[UseProjection]`, `[UseFiltering]`, `[UseSorting]`. A different order results in an error (HC0100) when the application starts.
+        When combining the attributes on one method, Hot Chocolate 16 requires this order: `[UsePaging]`, `[UseProjection]`, `[UseFiltering]`, `[UseSorting]`. A different order results in an error (HC0100) when the application starts.
 
-    The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting
+        The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting
 
-    ```json
-    {
-        "data": {
-            "orders": {
-                "edges": [
-                    {
-                        "node": {
-                            "id": 5,
-                            "orderItems": [
-                                {
-                                    "amount": 2,
-                                    "product": {
-                                        "name": "Lego City harbour",
-                                        "price": 172268.75,
-                                        "stock": 12
+        ```json
+        {
+            "data": {
+                "orders": {
+                    "edges": [
+                        {
+                            "node": {
+                                "id": 5,
+                                "orderItems": [
+                                    {
+                                        "amount": 2,
+                                        "product": {
+                                            "name": "Lego City harbour",
+                                            "price": 172268.75,
+                                            "stock": 12
+                                        }
+                                    },
+                                    {
+                                        "amount": 1,
+                                        "product": {
+                                            "name": "Activity playgim",
+                                            "price": 7488,
+                                            "stock": 21
+                                        }
                                     }
-                                },
-                                {
-                                    "amount": 1,
-                                    "product": {
-                                        "name": "Activity playgim",
-                                        "price": 7488,
-                                        "stock": 21
-                                    }
-                                }
-                            ]
+                                ]
+                            }
                         }
-                    }
-                ]
+                    ]
+                }
             }
         }
-    }
-    ```
+        ```
 
 !!! example "SUBMISSION"
     Upload the modified C# source code.
