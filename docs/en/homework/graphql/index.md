@@ -173,7 +173,7 @@ In the first data manipulation task, you will change the prices of existing prod
 
 1. You can test it with the following example query (the parameter names should match those specified in the example call below: *categoryName*/*priceIncrease*):
 
-    ``` graphql
+    ```graphql
     mutation {
         increaseProductPricesByCategory(categoryName: "LEGO", priceIncrease: 1.1) {
             name
@@ -188,7 +188,7 @@ In the first data manipulation task, you will change the prices of existing prod
     !!! note ""
         The query consists of two parts. The first is the mutation call with the appropriate parameters:
 
-        ``` graphql
+        ```graphql
         increaseProductPricesByCategory(categoryName: "LEGO", priceIncrease: 1.1)
         ```
 
@@ -264,7 +264,7 @@ In the following tasks, you will need to come up with the query and the correspo
         In the query, after the desired element, we specify the filtering conditions using a `where` expression.
         Here, according to the schema, we need to specify which values we want to filter by, whether we want to filter using combined conditions, etc.
 
-        ``` graphql
+        ```graphql
         query {
             products (where .. ) {
                 name
@@ -294,7 +294,7 @@ The response to the query should arrive in the format below!
 
     The documentation for sorting can be found here: https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting
 
-    ``` json
+    ```json
     {
         "data": {
             "orders": {
