@@ -1620,6 +1620,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#database-connection-on-macos-and-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database connection on macOS and Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#exercise-0-neptun-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1642,15 +1653,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercise-2-data-manipulation-using-grapql-2-points" class="md-nav__link">
+  <a href="#exercise-2-data-manipulation-using-graphql-2-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercise 2: Data manipulation using GrapQL (2 points)
+        Exercise 2: Data manipulation using GraphQL (2 points)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercise 2: Data manipulation using GrapQL (2 points)">
+    <nav class="md-nav" aria-label="Exercise 2: Data manipulation using GraphQL (2 points)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1818,6 +1829,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#database-connection-on-macos-and-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database connection on macOS and Linux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#exercise-0-neptun-code" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1840,15 +1862,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercise-2-data-manipulation-using-grapql-2-points" class="md-nav__link">
+  <a href="#exercise-2-data-manipulation-using-graphql-2-points" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercise 2: Data manipulation using GrapQL (2 points)
+        Exercise 2: Data manipulation using GraphQL (2 points)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercise 2: Data manipulation using GrapQL (2 points)">
+    <nav class="md-nav" aria-label="Exercise 2: Data manipulation using GraphQL (2 points)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1919,6 +1941,24 @@
 <p>Use GitHub Classroom to get your git repository. You can find the <strong>invitation link in Moodle</strong>. Clone the repository created via the link. It contains a skeleton and the expected structure of your submission. You need to create a branch, named <code>solution</code>, and <strong>work on this branch</strong>. After completing the exercises and verifying them, commit and push your submission.</p>
 <p>Check the required software and tools <a href="../#required-tools">here</a>.</p>
 <p>As preparation, create a new database as described in the <a href="../../seminar/mssql/">practical material</a>.</p>
+<h2 id="database-connection-on-macos-and-linux">Database connection on macOS and Linux<a class="headerlink" href="#database-connection-on-macos-and-linux" title="Permanent link">¶</a></h2>
+<p>The starter project uses SQL Server LocalDB, which is only supported on Windows. If you are using macOS or Linux:</p>
+<ol>
+<li>
+<p>Set up and start SQL Server by following the <a href="../#required-tools">database setup instructions</a>.</p>
+<p>For this homework, use the <code>DBadatvez</code> key as described below instead of the <code>DefaultConnection</code> example on the setup page.</p>
+</li>
+<li>
+<p>Connect to SQL Server, create a database named <code>adatvez</code>, and run the <code>mssql.sql</code> script against the <code>adatvez</code> database.</p>
+</li>
+<li>
+<p>Configure the connection string by running the following commands in the <code>src</code> directory:</p>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span>user-secrets<span class="w"> </span>init
+dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="s2">"ConnectionStrings:DBadatvez"</span><span class="w"> </span><span class="s1">'Server=localhost,1433;Database=adatvez;User Id=sa;Password=YOUR_PASSWORD;TrustServerCertificate=True;'</span>
+</code></pre></div>
+<p>Adjust the connection details to match your SQL Server configuration. Keep the <code>DBadatvez</code> connection string key unchanged, as it is used in <code>Program.cs</code>.</p>
+</li>
+</ol>
 <h2 id="exercise-0-neptun-code">Exercise 0: Neptun code<a class="headerlink" href="#exercise-0-neptun-code" title="Permanent link">¶</a></h2>
 <p>Your very first task is to type your Neptun code into <code>neptun.txt</code> in the root of the repository.</p>
 <h2 id="exercise-1-completing-the-project-and-queries-2-points">Exercise 1: Completing the Project and Queries (2 points)<a class="headerlink" href="#exercise-1-completing-the-project-and-queries-2-points" title="Permanent link">¶</a></h2>
@@ -1936,43 +1976,39 @@ To do this, we will first add the necessary packages, expose endpoints, and crea
 </li>
 <li>
 <p>Add the following NuGet packages with the versions specified in parentheses:</p>
-</li>
-<li>
-<p>HotChocolate.AspNetCore (16.7.7)</p>
-</li>
+<ul>
+<li>HotChocolate.AspNetCore (16.7.7)</li>
 <li>HotChocolate.Data (16.7.7)</li>
-<li>
-<p>HotChocolate.Data.EntityFramework (16.7.7)</p>
+<li>HotChocolate.Data.EntityFramework (16.7.7)</li>
+</ul>
 </li>
 <li>
 <p>In the entry point of the application (<code>Program.cs</code>), register the GraphQLServer service using the following code:<br>
-(here, three things happen: the GraphQLServer service is registered, the <code>AdatvezDbContext</code> is registered for injection, and the <code>Query</code> class is registered to serve as the query endpoints.)</p>
-</li>
-</ol>
+    (here, three things happen: the GraphQLServer service is registered, the <code>AdatvezDbContext</code> is registered for injection, and the <code>Query</code> class is registered to serve as the query endpoints.)</p>
 <div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddGraphQLServer</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">RegisterDbContextFactory</span><span class="o">&lt;</span><span class="n">AdatvezDbContext</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddQueryType</span><span class="o">&lt;</span><span class="n">Query</span><span class="o">&gt;</span><span class="p">();</span>
 </code></pre></div>
-<ol>
-<li>Add routing (the ability to handle endpoints) and create a default endpoint using the following lines of code:</li>
-</ol>
+</li>
+<li>
+<p>Add routing (the ability to handle endpoints) and create a default endpoint using the following lines of code:</p>
 <div class="highlight"><pre><span></span><code><span class="n">app</span><span class="p">.</span><span class="n">UseRouting</span><span class="p">();</span>
 <span class="n">app</span><span class="p">.</span><span class="n">UseEndpoints</span><span class="p">(</span><span class="n">endpoints</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">endpoints</span><span class="p">.</span><span class="n">MapGraphQL</span><span class="p">();</span>
 <span class="p">});</span>
 </code></pre></div>
-<ol>
-<li>Start the application and navigate to <code>http://localhost:5000/graphql/</code>.
-Here, you will see an interactive tool called Nitro, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
-In the queries tab, you can test the execution of the above function with the following code:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
+</li>
+<li>
+<p>Start the application and navigate to <code>http://localhost:5000/graphql/</code>.
+    Here, you will see an interactive tool called Nitro, which allows you to run queries and mutations, view the schema, and browse the documentation for the API. 
+    In the queries tab, you can test the execution of the above function with the following code:</p>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">products</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -1991,71 +2027,73 @@ In the queries tab, you can test the execution of the above function with the fo
 </li>
 </ul>
 </div>
-<ol>
-<li>Based on the previous task, create a query that can return products after applying a filter. In the <code>Query</code> class, add a <code>ProductsByCategory</code> function, which has a <code>categoryName</code> parameter of type <code>string</code> in addition to the <code>AdatvezDbContext</code> parameter. In the implementation, filter by the category name: return those products whose category name matches the provided parameter. Use the following query to test it:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="err">ByCa</span><span class="kc">te</span><span class="err">gory(ca</span><span class="kc">te</span><span class="err">goryName</span><span class="p">:</span><span class="w"> </span><span class="s2">"Months 0-6"</span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">id</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">price</span>
+</li>
+<li>
+<p>Based on the previous task, create a query that can return products after applying a filter. In the <code>Query</code> class, add a <code>ProductsByCategory</code> function, which has a <code>categoryName</code> parameter of type <code>string</code> in addition to the <code>AdatvezDbContext</code> parameter. In the implementation, filter by the category name: return those products whose category name matches the provided parameter. Use the following query to test it:</p>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">productsByCategory</span><span class="p">(</span><span class="n">categoryName</span><span class="p">:</span><span class="w"> </span><span class="s">"Months 0-6"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">id</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">price</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<ol>
+</li>
 <li>
 <p>In the next task, we will see the power of GraphQL. When information needs to be gathered from multiple tables, a lot of unnecessary data could otherwise pass through the network. In contrast, if we know exactly what is needed, we can query and send only the required data. Create a query that returns orders and gathers the following information:</p>
+<ul>
+<li>
+<p>The name of the customer</p>
 </li>
 <li>
-<p>The name of the customer  </p>
+<p>The names of the products in the order</p>
 </li>
 <li>
-<p>The names of the products in the order  </p>
+<p>The categories of the products</p>
 </li>
 <li>
-<p>The categories of the products  </p>
+<p>The quantity ordered for each product</p>
 </li>
-<li>
-<p>The quantity ordered for each product  </p>
-</li>
-</ol>
-<p></p><div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">orders</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">cus</span><span class="kc">t</span><span class="err">omerSi</span><span class="kc">te</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="err">cus</span><span class="kc">t</span><span class="err">omer</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">orders</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">customerSite</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">customer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="err">orderI</span><span class="kc">te</span><span class="err">ms</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="err">amou</span><span class="kc">nt</span>
-<span class="w">            </span><span class="err">produc</span><span class="kc">t</span>
-<span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">                </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span>
-<span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="kc">na</span><span class="err">me</span>
+<span class="w">        </span><span class="n">orderItems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">amount</span>
+<span class="w">            </span><span class="n">product</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
+<span class="w">                </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">name</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-1. Query Optimization: In the console that opens when the application starts, you can also view the query generated by Hot Chocolate using Entity Framework. You will see that the <code>SELECT</code> statement retrieves many fields that are not necessary, even though we explicitly specified the required fields in the GraphQL query.<br>
-   For functions annotated with <code>[UseProjection]</code>, Hot Chocolate transforms the incoming queries directly for the database. To use this feature, two changes are required in addition to adding the annotation. First, the return type of the function should be <code>IQueryable&lt;Order&gt;</code>. The second change is to register the availability of projection with the following call:<p></p>
+</li>
+<li>
+<p>Query Optimization: In the console that opens when the application starts, you can also view the query generated by Hot Chocolate using Entity Framework. You will see that the <code>SELECT</code> statement retrieves many fields that are not necessary, even though we explicitly specified the required fields in the GraphQL query.<br>
+    For functions annotated with <code>[UseProjection]</code>, Hot Chocolate transforms the incoming queries directly for the database. To use this feature, two changes are required in addition to adding the annotation. First, the return type of the function should be <code>IQueryable&lt;Order&gt;</code>. The second change is to register the availability of projection with the following call:</p>
 <div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddGraphQLServer</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">RegisterDbContextFactory</span><span class="o">&lt;</span><span class="n">AdatvezDbContext</span><span class="o">&gt;</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddQueryType</span><span class="o">&lt;</span><span class="n">Query</span><span class="o">&gt;</span><span class="p">()</span>
-<span class="w">    </span><span class="c1">//új sor:</span>
-<span class="w">    </span><span class="p">.</span><span class="n">AddProjections</span><span class="p">();</span><span class="w"> </span>
+<span class="w">    </span><span class="c1">// New line:</span>
+<span class="w">    </span><span class="p">.</span><span class="n">AddProjections</span><span class="p">();</span>
 </code></pre></div>
 <p>Look at the change in the SQL query in the console. The implementation can also be reduced, as explicit <code>Include</code> calls will no longer be necessary from this point on.</p>
+</li>
+</ol>
 <div class="admonition example">
 <p class="admonition-title">SUBMISSION</p>
 <p>Upload the modified C# source code.</p>
 <p>Additionally, take a screenshot of the query and response created in the Nitro interface, showing the required data. Save the screenshot as <code>f1.png</code> and include it as part of your solution!</p>
 </div>
-<h2 id="exercise-2-data-manipulation-using-grapql-2-points">Exercise 2: Data manipulation using GrapQL (2 points)<a class="headerlink" href="#exercise-2-data-manipulation-using-grapql-2-points" title="Permanent link">¶</a></h2>
+<h2 id="exercise-2-data-manipulation-using-graphql-2-points">Exercise 2: Data manipulation using GraphQL (2 points)<a class="headerlink" href="#exercise-2-data-manipulation-using-graphql-2-points" title="Permanent link">¶</a></h2>
 <p>GraphQL is not only used for querying data but also for modifications. In the following tasks, the goal is to practice data manipulation.<br>
 Data manipulation is performed by a <em>Mutation</em>, which is an operation that modifies data, such as creating, updating, or deleting records in the database.</p>
 <h3 id="modifying-a-product">Modifying a Product<a class="headerlink" href="#modifying-a-product" title="Permanent link">¶</a></h3>
@@ -2068,41 +2106,36 @@ Data manipulation is performed by a <em>Mutation</em>, which is an operation tha
 <p>Register the service using the <code>.AddMutationType&lt;ProductMutation&gt;()</code> method, similar to how the <code>Query</code> service was registered in the first exercise.</p>
 </li>
 <li>
-<p>The <code>ProductMutation</code> class should have a function <code>IncreaseProductPricesByCategory</code>, which will make the necessary modifications and return an <code>IQueryable&lt;Product&gt;</code>. This will show the new prices. The function should have three parameters: 1) the <code>AdatvezDBContext</code>, 2) a <code>categoryName</code> string, and 3) a <code>priceIncrease</code> double value, which indicates how much the price of the product should increase. The return value should be the collection of modified products. Ensure that the changes are also applied to the database.</p>
+<p>The <code>ProductMutation</code> class should have a function <code>IncreaseProductPricesByCategory</code>, which will make the necessary modifications and return an <code>IQueryable&lt;Product&gt;</code>. This will show the new prices. The function should have three parameters: 1) the <code>AdatvezDbContext</code>, 2) a <code>categoryName</code> string, and 3) a <code>priceIncrease</code> double value, which indicates how much the price of the product should increase. The return value should be the collection of modified products. Ensure that the changes are also applied to the database.</p>
 </li>
 <li>
 <p>You can test it with the following example query (the parameter names should match those specified in the example call below: <em>categoryName</em>/<em>priceIncrease</em>):</p>
-</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="err">mu</span><span class="kc">tat</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">i</span><span class="kc">n</span><span class="err">creaseProduc</span><span class="kc">t</span><span class="err">PricesByCa</span><span class="kc">te</span><span class="err">gory(ca</span><span class="kc">te</span><span class="err">goryName</span><span class="p">:</span><span class="w"> </span><span class="s2">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="err">priceI</span><span class="kc">n</span><span class="err">crease</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">price</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">            </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="k">mutation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">increaseProductPricesByCategory</span><span class="p">(</span><span class="n">categoryName</span><span class="p">:</span><span class="w"> </span><span class="s">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="n">priceIncrease</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">price</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>!!! note ""
-    The query consists of two parts. The first is the mutation call with the appropriate parameters:
-
-    ```json
-    increaseProductPricesByCategory(categoryName: "LEGO", priceIncrease: 1.1)
-    ```
-
-    The second part specifies the format in which we want to see the data after the call. This follows the syntax seen in the previous queries. In this case, for example, we want to display the modified product names, prices, and categories:
-
-    ```json
-    {
-        name
-        price
-        category {
-            name
-        }
-    }
-    ```
+<div class="admonition note">
+<p>The query consists of two parts. The first is the mutation call with the appropriate parameters:</p>
+<div class="highlight"><pre><span></span><code><span class="err">increaseProductPricesByCategory(categoryName:</span><span class="w"> </span><span class="err">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="err">priceIncrease:</span><span class="w"> </span><span class="err">1.1)</span>
 </code></pre></div>
+<p>The second part specifies the format in which we want to see the data after the call. This follows the syntax seen in the previous queries. In this case, for example, we want to display the modified product names, prices, and categories:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span>
+<span class="w">    </span><span class="n">price</span>
+<span class="w">    </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</li>
+</ol>
 <h3 id="creating-an-order">Creating an Order<a class="headerlink" href="#creating-an-order" title="Permanent link">¶</a></h3>
 <p>In the next task, we will add the ability for the server to insert a new order.
 The mutation will only expect the product names and their desired quantities as parameters and will create the order accordingly.</p>
@@ -2118,28 +2151,28 @@ The mutation will only expect the product names and their desired quantities as 
 </li>
 <li>
 <p>You can test it with the following query. The query will insert an order for two products, and then print the created order in the following structure:</p>
-</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="err">mu</span><span class="kc">tat</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">crea</span><span class="kc">te</span><span class="err">Order(</span>
-<span class="w">        </span><span class="err">produc</span><span class="kc">t</span><span class="err">Names</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Lego City harbour"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Activity playgim"</span><span class="p">],</span>
-<span class="w">        </span><span class="err">qua</span><span class="kc">nt</span><span class="err">i</span><span class="kc">t</span><span class="err">ies</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span>
-<span class="w">    </span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">id</span>
-<span class="w">        </span><span class="err">orderI</span><span class="kc">te</span><span class="err">ms</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">produc</span><span class="kc">t</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="err">amou</span><span class="kc">nt</span>
+<div class="highlight"><pre><span></span><code><span class="k">mutation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">createOrder</span><span class="p">(</span>
+<span class="w">        </span><span class="n">productNames</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"Lego City harbour"</span><span class="p">,</span><span class="w"> </span><span class="s">"Activity playgim"</span><span class="p">],</span>
+<span class="w">        </span><span class="n">quantities</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">id</span>
+<span class="w">        </span><span class="n">orderItems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">product</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">amount</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Example "SUBMISSION"</p>
-<div class="highlight"><pre><span></span><code>Upload the modified C# source code.
-
-Additionally, take a screenshot where you have executed the modifications using the Nitro interface. Save the image as `f2.png` and include it as part of your solution!
-</code></pre></div>
+</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">SUBMISSION</p>
+<p>Upload the modified C# source code.</p>
+<p>Additionally, take a screenshot where you have executed the modifications using the Nitro interface. Save the image as <code>f2.png</code> and include it as part of your solution!</p>
+</div>
 <div class="admonition danger">
 <p class="admonition-title">YOU HAVE NOT FINISHED YET</p>
 <p>After pushing your code to the <code>solution</code> branch, create a PR and assign your lab instructor to it! (more details: on the <a href="../GitHub/">assignment submission</a> page)</p>
@@ -2154,19 +2187,19 @@ Additionally, take a screenshot where you have executed the modifications using 
 <ol>
 <li>
 <p>In the first task, the <code>productsByCategory</code> call can be replaced by enabling the built-in filtering for our <code>GetProducts</code> function. 
-   Do this, and test it with a query that filters by category names.
-   The code completion will be very helpful in creating the query.
-   When submitting the solution, the query should be submitted in the <code>q3_1.txt</code> file, where you need to filter by the <code>"Building Items"</code> category.
-   The results should be in the same format as in Exercise 1.8.</p>
+    Do this, and test it with a query that filters by category names.
+    The code completion will be very helpful in creating the query.
+    When submitting the solution, the query should be submitted in the <code>q3_1.txt</code> file, where you need to filter by the <code>"Building Items"</code> category.
+    The results should be in the same format as in Exercise 1.8.</p>
 <div class="admonition note">
 <p>Filtering has a unique syntax.
 In the query, after the desired element, we specify the filtering conditions using a <code>where</code> expression.
 Here, according to the schema, we need to specify which values we want to filter by, whether we want to filter using combined conditions, etc.</p>
-<p></p><div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="w"> </span><span class="err">(where</span><span class="w"> </span><span class="err">..</span><span class="w"> </span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
+<p></p><div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">products</span><span class="w"> </span><span class="p">(</span><span class="n">where</span><span class="w"> </span><span class="err">..</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2178,49 +2211,49 @@ Instead, it is left to the users to specify how they want to filter, and the Gra
 </li>
 <li>
 <p>Your second task is to add sorting and pagination to the <code>GetOrders</code> function. Annotate the <code>GetOrders</code> function with the appropriate attributes, then set up the sorting and pagination options when registering GraphQL. To test it, you will need to modify the query, and constructing the query is also part of the task.
-When submitting the solution, you must also submit the query in the <code>q3_2.txt</code> file, where the query contains 2 <code>Order</code> items (due to pagination) and sorts them in descending order by <code>id</code>.
-The response to the query should arrive in the format below!</p>
-</li>
-</ol>
+    When submitting the solution, you must also submit the query in the <code>q3_2.txt</code> file, where the query contains 2 <code>Order</code> items (due to pagination) and sorts them in descending order by <code>id</code>.
+    The response to the query should arrive in the format below!</p>
 <div class="admonition note">
 <p>Pagination is a very important feature when querying large databases, as sending and processing entire tables is not ideal. Instead, a common solution is that the client requests data in batches, for example, 10 items at a time, and only requests the next batch when navigating to the next page.</p>
 <p>The paginated results do not come back as lists of the entities, but as so-called collections. You can read more about them here: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination</a></p>
 <p>(This also changes the response of the <code>orders</code> query from Exercise 1: once <code>GetOrders</code> is paginated, the fields must be requested inside <code>edges { node { ... } }</code>, otherwise the server returns an error saying the field does not exist on <code>OrdersConnection</code>.)</p>
 <p>When combining the attributes on one method, Hot Chocolate 16 requires this order: <code>[UsePaging]</code>, <code>[UseProjection]</code>, <code>[UseFiltering]</code>, <code>[UseSorting]</code>. A different order results in an error (HC0100) when the application starts.</p>
 <p>The documentation for sorting can be found here: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting">https://chillicream.com/docs/hotchocolate/v16/fetching-data/sorting</a></p>
-<p><code>json
-    {
-        "data": {
-            "orders": {
-                "edges": [
-                    {
-                        "node": {
-                            "id": 5,
-                            "orderItems": [
-                                {
-                                    "amount": 2,
-                                    "product": {
-                                    "name": "Lego City harbour",
-                                    "price": 172268.75,
-                                    "stock": 12
-                                    }
-                                },
-                                {
-                                    "amount": 1,
-                                    "product": {
-                                    "name": "Activity playgim",
-                                    "price": 7488,
-                                    "stock": 21
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                ]
-            }
-        }
-    }</code></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"data"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"orders"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"edges"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"node"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"orderItems"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="p">{</span>
+<span class="w">                                </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lego City harbour"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">172268.75</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">},</span>
+<span class="w">                            </span><span class="p">{</span>
+<span class="w">                                </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Activity playgim"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">7488</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span>
+<span class="w">                                </span><span class="p">}</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">]</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
 </div>
+</li>
+</ol>
 <div class="admonition example">
 <p class="admonition-title">SUBMISSION</p>
 <p>Upload the modified C# source code.
@@ -2234,8 +2267,8 @@ Save the queries from parts 1 and 2 of task 3 as <code>q3_1.txt</code> and <code
           </path>
         </svg>
       </span>
-      <span title="November 30, 2026 12:50:01">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="November 30, 2026 12:50:01 CET"><span class="timeago" datetime="2026-11-30T12:50:01+01:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="November 30, 2026 12:50:01 CET">2026-11-30</span>
+      <span title="December 17, 2026 02:08:02">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="December 17, 2026 02:08:02 CET"><span class="timeago" datetime="2026-12-17T02:08:02+01:00" locale="en"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="December 17, 2026 02:08:02 CET">2026-12-17</span>
       </span>
     </span>
 
@@ -2251,6 +2284,8 @@ Save the queries from parts 1 and 2 of task 3 as <code>q3_1.txt</code> and <code
       <span>Contributors</span>
       <nav><a href="https://github.com/AttilaHideg" target="_blank" rel="noopener noreferrer" class="md-author" title="@Solisar AUT">
           <img src="https://avatars.githubusercontent.com/u/18716114?v=4?size=72" alt="@Solisar AUT">
+        </a><a href="https://github.com/DiegoGomesDG" target="_blank" rel="noopener noreferrer" class="md-author" title="@Diego Gomes">
+          <img src="https://avatars.githubusercontent.com/u/116603912?u=6b0834c518815eabe87358d9a74c9ef130d847a9&amp;v=4?size=72" alt="@Diego Gomes">
         </a><a href="https://github.com/imre-gabor" target="_blank" rel="noopener noreferrer" class="md-author" title="@Imre Gábor">
           <img src="https://avatars.githubusercontent.com/u/6803403?u=1626c9829b59f37b9281dc0d6ecb01c7f210dd4c&amp;v=4?size=72" alt="@Imre Gábor">
         </a><a href="https://github.com/lichterberci" target="_blank" rel="noopener noreferrer" class="md-author" title="@Lichter Bertalan Ede">

@@ -1676,6 +1676,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#adatbazis-kapcsolat-macos-es-linux-rendszeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adatbázis-kapcsolat macOS és Linux rendszeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#feladat-0-neptun-kod" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1726,15 +1737,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#feladat-2-modositasok-grapql-segitsegevel-2-pont" class="md-nav__link">
+  <a href="#feladat-2-modositasok-graphql-segitsegevel-2-pont" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feladat 2: Módosítások GrapQL segítségével (2 pont)
+        Feladat 2: Módosítások GraphQL segítségével (2 pont)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Feladat 2: Módosítások GrapQL segítségével (2 pont)">
+    <nav class="md-nav" aria-label="Feladat 2: Módosítások GraphQL segítségével (2 pont)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1902,6 +1913,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
+  <a href="#adatbazis-kapcsolat-macos-es-linux-rendszeren" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adatbázis-kapcsolat macOS és Linux rendszeren
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#feladat-0-neptun-kod" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1952,15 +1974,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#feladat-2-modositasok-grapql-segitsegevel-2-pont" class="md-nav__link">
+  <a href="#feladat-2-modositasok-graphql-segitsegevel-2-pont" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feladat 2: Módosítások GrapQL segítségével (2 pont)
+        Feladat 2: Módosítások GraphQL segítségével (2 pont)
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Feladat 2: Módosítások GrapQL segítségével (2 pont)">
+    <nav class="md-nav" aria-label="Feladat 2: Módosítások GraphQL segítségével (2 pont)">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2031,6 +2053,24 @@
 <p>GitHub Classroom segítségével hozz létre magadnak egy repository-t. A <strong>meghívó URL-t Moodle-ben találod</strong>. Klónozd le az így elkészült repository-t. Ez tartalmazni fogja a megoldás elvárt szerkezetét. Hozz létre egy <code>megoldas</code> nevű branchet, és <strong>arra dolgozz</strong>. A feladatok elkészítése után kommitold és pushold a megoldásod.</p>
 <p>A megoldáshoz szükséges szoftvereket és eszközöket lásd <a href="../#szukseges-eszkozok">itt</a>.</p>
 <p>Előkészületként hozz létre egy új adatbázist, a <a href="../../seminar/mssql/">gyakorlatanyagban</a> leírt módon.</p>
+<h2 id="adatbazis-kapcsolat-macos-es-linux-rendszeren">Adatbázis-kapcsolat macOS és Linux rendszeren<a class="headerlink" href="#adatbazis-kapcsolat-macos-es-linux-rendszeren" title="Permanent link">¶</a></h2>
+<p>A kiinduló projekt SQL Server LocalDB-t használ, amely csak Windows rendszeren támogatott. Ha macOS-t vagy Linuxot használsz:</p>
+<ol>
+<li>
+<p>Az <a href="../#szukseges-eszkozok">adatbázis-beállítási útmutató</a> alapján állítsd be és indítsd el az SQL Servert.</p>
+<p>Ehhez a házi feladathoz a beállítási útmutatóban szereplő <code>DefaultConnection</code> kulcs helyett az alább ismertetett <code>DBadatvez</code> kulcsot használd.</p>
+</li>
+<li>
+<p>Csatlakozz az SQL Serverhez, hozz létre egy <code>adatvez</code> nevű adatbázist, majd futtasd az <code>mssql.sql</code> szkriptet ezen az adatbázison.</p>
+</li>
+<li>
+<p>Állítsd be a kapcsolati karakterláncot a következő parancsok futtatásával a <code>src</code> mappában:</p>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span>user-secrets<span class="w"> </span>init
+dotnet<span class="w"> </span>user-secrets<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="s2">"ConnectionStrings:DBadatvez"</span><span class="w"> </span><span class="s1">'Server=localhost,1433;Database=adatvez;User Id=sa;Password=YOUR_PASSWORD;TrustServerCertificate=True;'</span>
+</code></pre></div>
+<p>A kapcsolati adatokat igazítsd a saját SQL Server-beállításaidhoz. A <code>DBadatvez</code> kulcsot ne módosítsd, mivel a <code>Program.cs</code> ezt használja.</p>
+</li>
+</ol>
 <h2 id="feladat-0-neptun-kod">Feladat 0: Neptun kód<a class="headerlink" href="#feladat-0-neptun-kod" title="Permanent link">¶</a></h2>
 <p>Első lépésként a gyökérben található <code>neptun.txt</code> fájlba írd bele a Neptun kódodat!</p>
 <h2 id="feladat-1-projekt-kiegeszitese-es-lekerdezesek-2-pont">Feladat 1: Projekt kiegészítése és lekérdezések (2 pont)<a class="headerlink" href="#feladat-1-projekt-kiegeszitese-es-lekerdezesek-2-pont" title="Permanent link">¶</a></h2>
@@ -2049,17 +2089,15 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 </li>
 <li>
 <p>Vedd fel a következő NuGet csomagokat a zárójelben látható verziókkal:</p>
-</li>
-<li>
-<p>HotChocolate.AspNetCore (16.7.7)</p>
-</li>
+<ul>
+<li>HotChocolate.AspNetCore (16.7.7)</li>
 <li>HotChocolate.Data (16.7.7)</li>
-<li>
-<p>HotChocolate.Data.EntityFramework (16.7.7)</p>
+<li>HotChocolate.Data.EntityFramework (16.7.7)</li>
+</ul>
 </li>
 <li>
 <p>A belépési pontba (<code>Program.cs</code>) regisztráld be a GraphQLServer szolgáltatást az alábbi kód segítségével:
-(itt három dolog történik: beregisztráljuk a GraphQLServer szolgáltatást, az <code>AdatvezDBContext</code>-t, hogy injektálható legyen, valamint a <code>Query</code> osztályt, mint lekérdezések végpontjaiként funkcionáló osztályt)</p>
+    (itt három dolog történik: beregisztráljuk a GraphQLServer szolgáltatást, az <code>AdatvezDBContext</code>-t, hogy injektálható legyen, valamint a <code>Query</code> osztályt, mint lekérdezések végpontjaiként funkcionáló osztályt)</p>
 <div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddGraphQLServer</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">RegisterDbContextFactory</span><span class="o">&lt;</span><span class="n">AdatvezDbContext</span><span class="o">&gt;</span><span class="p">()</span>
@@ -2077,17 +2115,15 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 </li>
 <li>
 <p>Indítsd el az alkalmazást és navigálj a <code>http://localhost:5000/graphql/</code> oldalra. Itt láthatod a Nitro nevű interaktív eszközt, amivel lehetséges lekérdezések és mutációk futtatás, a séma megtekintése, valamint az API-hoz tartozó dokumentációt is lehet böngészni. A lekérdezések tabon a következő kóddal ki tudod próbálni a fenti függvény futását:</p>
-<div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">products</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-</li>
-</ol>
 <div class="admonition note">
 <p>Vizsgáljuk meg, hogy mi történik.</p>
 <ul>
@@ -2102,19 +2138,21 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 </li>
 </ul>
 </div>
+</li>
+</ol>
 <div class="admonition note">
-<p class="admonition-title">Connection string</p>
-<p>Ha nem LocalDB-t használsz, az <code>appsettings.json</code>-ban a connection stringet lehet, hogy módosítanod kell.</p>
+<p class="admonition-title">Kapcsolati karakterlánc</p>
+<p>Ha nem LocalDB-t használsz, a <code>DBadatvez</code> kapcsolati karakterláncot igazítsd az SQL Server beállításaihoz a fenti útmutató alapján.</p>
 </div>
 <h3 id="lekerdezesek">Lekérdezések<a class="headerlink" href="#lekerdezesek" title="Permanent link">¶</a></h3>
 <ol>
 <li>
 <p>Készíts az előző feladat alapján egy olyan lekérdezést, amely képes a termékeket visszaadni valamilyen szűrés elvégzése után. A <code>Query</code> osztályba vedd fel a <code>ProductsByCategory</code> függvényt ami az <code>AdatvezDBContext</code>-en kívül egy <code>categoryName</code> nevű <code>string</code> paraméterrel rendelkezik. Az implementációban szűrj a kategória nevére: azokat a terméket add vissza, amelyek kategóriájának neve megegyezik a kapott paraméterrel. A teszteléshez használd az alábbi lekérdezést:</p>
-<div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="err">ByCa</span><span class="kc">te</span><span class="err">gory(ca</span><span class="kc">te</span><span class="err">goryName</span><span class="p">:</span><span class="w"> </span><span class="s2">"Months 0-6"</span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">id</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">price</span>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">productsByCategory</span><span class="p">(</span><span class="n">categoryName</span><span class="p">:</span><span class="w"> </span><span class="s">"Months 0-6"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">id</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">price</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2135,21 +2173,19 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 <p>Hány darabot rendeltek az adott termékből.</p>
 </li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">orders</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">cus</span><span class="kc">t</span><span class="err">omerSi</span><span class="kc">te</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="err">cus</span><span class="kc">t</span><span class="err">omer</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
+<div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">orders</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">customerSite</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">customer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="err">orderI</span><span class="kc">te</span><span class="err">ms</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="err">amou</span><span class="kc">nt</span>
-<span class="w">            </span><span class="err">produc</span><span class="kc">t</span>
-<span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">                </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span>
-<span class="w">                </span><span class="p">{</span>
-<span class="w">                    </span><span class="kc">na</span><span class="err">me</span>
+<span class="w">        </span><span class="n">orderItems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">amount</span>
+<span class="w">            </span><span class="n">product</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
+<span class="w">                </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">name</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
@@ -2158,7 +2194,7 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 </code></pre></div>
 </li>
 <li>
-<p>Lekérdezés optimalizálása: az alkalmazás indításakor megnyíló konzolon megtekintheted a lekérdezést is, amit a Hot Chocolate generál Entity Framework segítségével. Láthatod, hogy a select utasításban elég sok olyan mező is lekérdezésre kerül, ami egyébként nem kéne, pedig a lekérésben egyértelműen megfogalmaztuk, hogy mik kellenek. A Hot Chocolate a <code>[UseProjection]</code> annotációval ellátott függvények esetén a beérkező kéréseket az adatbázis számára közvetlen transzformálja. A használatához az annotáció hozzáadásán kívül két módosítás szükséges. Az első, hogy a függvény visszatérési értéke <code>IQuryable&lt;Order&gt;</code> legyen. A második pedig, hogy a következő hívással beregisztráld a projection elérhetőségét:</p>
+<p>Lekérdezés optimalizálása: az alkalmazás indításakor megnyíló konzolon megtekintheted a lekérdezést is, amit a Hot Chocolate generál Entity Framework segítségével. Láthatod, hogy a select utasításban elég sok olyan mező is lekérdezésre kerül, ami egyébként nem kéne, pedig a lekérésben egyértelműen megfogalmaztuk, hogy mik kellenek. A Hot Chocolate a <code>[UseProjection]</code> annotációval ellátott függvények esetén a beérkező kéréseket az adatbázis számára közvetlen transzformálja. A használatához az annotáció hozzáadásán kívül két módosítás szükséges. Az első, hogy a függvény visszatérési értéke <code>IQueryable&lt;Order&gt;</code> legyen. A második pedig, hogy a következő hívással beregisztráld a projection elérhetőségét:</p>
 <div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddGraphQLServer</span><span class="p">()</span>
 <span class="w">    </span><span class="p">.</span><span class="n">RegisterDbContextFactory</span><span class="o">&lt;</span><span class="n">AdatvezDbContext</span><span class="o">&gt;</span><span class="p">()</span>
@@ -2166,15 +2202,15 @@ Ehhez először felvesszük a szükséges csomagokat, kiajánlunk végpontokat, 
 <span class="w">    </span><span class="c1">//új sor:</span>
 <span class="w">    </span><span class="p">.</span><span class="n">AddProjections</span><span class="p">();</span><span class="w"> </span>
 </code></pre></div>
+<p>Nézd meg konzolon az SQL lekérdezés megváltozását. Az implementáció is csökkenthet, innentől kezdve az explicit <code>Include</code> hívások sem lesznek szükségesek.</p>
 </li>
 </ol>
-<p>Nézd meg konzolon az SQL lekérdezés megváltozását. Az implementáció is csökkenthet, innentől kezdve az explicit <code>Include</code> hívások sem lesznek szükségesek.</p>
 <div class="admonition example">
 <p class="admonition-title">BEADANDÓ</p>
 <p>A módosított C# forráskódot töltsd fel.</p>
 <p>Emellett készíts egy képernyőképet a Nitro felületén készített lekérdezésről és a válaszról, amiben szerepelnek a szükséges adatok. A képet <code>f1.png</code> néven mentsd el és add be a megoldásod részeként!</p>
 </div>
-<h2 id="feladat-2-modositasok-grapql-segitsegevel-2-pont">Feladat 2: Módosítások GrapQL segítségével  (2 pont)<a class="headerlink" href="#feladat-2-modositasok-grapql-segitsegevel-2-pont" title="Permanent link">¶</a></h2>
+<h2 id="feladat-2-modositasok-graphql-segitsegevel-2-pont">Feladat 2: Módosítások GraphQL segítségével  (2 pont)<a class="headerlink" href="#feladat-2-modositasok-graphql-segitsegevel-2-pont" title="Permanent link">¶</a></h2>
 <p>Természetesen a GraphQL nem csak adatok lekérdezésére, hanem módosításokra is használható. A következő feladatokban a cél, hogy adatmanipulációkat gyakoroljunk.
 Az adatmanipulációt úgynevezett <em>Mutation</em> hajtja végre, ami egy olyan művelet, amely adatokat módosít, például rekordokat hoz létre, frissít, vagy töröl az adatbázisban.</p>
 <h3 id="termek-modositasa">Termék módosítása<a class="headerlink" href="#termek-modositasa" title="Permanent link">¶</a></h3>
@@ -2191,26 +2227,26 @@ Az adatmanipulációt úgynevezett <em>Mutation</em> hajtja végre, ami egy olya
 </li>
 <li>
 <p>Tesztelni az alábbi példa paranccsal tudod (a paraméter neve meg kell egyezzen a lenti hívásban megadott változónévvel: <em>categoryName</em>/<em>priceIncrease</em>):</p>
-<div class="highlight"><pre><span></span><code><span class="err">mu</span><span class="kc">tat</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">i</span><span class="kc">n</span><span class="err">creaseProduc</span><span class="kc">t</span><span class="err">PricesByCa</span><span class="kc">te</span><span class="err">gory(ca</span><span class="kc">te</span><span class="err">goryName</span><span class="p">:</span><span class="w"> </span><span class="s2">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="err">priceI</span><span class="kc">n</span><span class="err">crease</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">price</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">            </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><span class="k">mutation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">increaseProductPricesByCategory</span><span class="p">(</span><span class="n">categoryName</span><span class="p">:</span><span class="w"> </span><span class="s">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="n">priceIncrease</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">price</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <div class="admonition note">
 <p>A lekérdezés két részből áll. Az első maga a mutation hívása lesz megfelelően paraméterezve:</p>
-<div class="highlight"><pre><span></span><code><span class="err">i</span><span class="kc">n</span><span class="err">creaseProduc</span><span class="kc">t</span><span class="err">PricesByCa</span><span class="kc">te</span><span class="err">gory(ca</span><span class="kc">te</span><span class="err">goryName</span><span class="p">:</span><span class="w"> </span><span class="s2">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="err">priceI</span><span class="kc">n</span><span class="err">crease</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="err">)</span>
+<div class="highlight"><pre><span></span><code><span class="err">increaseProductPricesByCategory(categoryName:</span><span class="w"> </span><span class="err">"LEGO"</span><span class="p">,</span><span class="w"> </span><span class="err">priceIncrease:</span><span class="w"> </span><span class="err">1.1)</span>
 </code></pre></div>
 <p>A második része pedig azt mondja meg, hogy a hívás utáni adatot milyen formában szeretnénk látni. Ez megegyezik a fenti lekérdezésekben látott szintaktikával. Jelen esetben például a módosított termékek nevét árát és kategóriáját szeretnénk kiírni:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">    </span><span class="err">price</span>
-<span class="w">    </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
+<span class="w">    </span><span class="n">name</span>
+<span class="w">    </span><span class="n">price</span>
+<span class="w">    </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -2232,17 +2268,17 @@ A megrendelés csak a termékek neveit és a kívánt darabszámait fogja majd v
 </li>
 <li>
 <p>A következő lekérdezéssel fogod tudni kipróbálni. A lekérdezés beszúrja a megrendelést két termékre, majd az utána megadott struktúrában kiírja az elkészített megrendelést.</p>
-<div class="highlight"><pre><span></span><code><span class="err">mu</span><span class="kc">tat</span><span class="err">io</span><span class="kc">n</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">crea</span><span class="kc">te</span><span class="err">Order(</span>
-<span class="w">        </span><span class="err">produc</span><span class="kc">t</span><span class="err">Names</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Lego City harbour"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Activity playgim"</span><span class="p">],</span>
-<span class="w">        </span><span class="err">qua</span><span class="kc">nt</span><span class="err">i</span><span class="kc">t</span><span class="err">ies</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span>
-<span class="w">    </span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">id</span>
-<span class="w">        </span><span class="err">orderI</span><span class="kc">te</span><span class="err">ms</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="err">produc</span><span class="kc">t</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="err">amou</span><span class="kc">nt</span>
+<div class="highlight"><pre><span></span><code><span class="k">mutation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">createOrder</span><span class="p">(</span>
+<span class="w">        </span><span class="n">productNames</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">"Lego City harbour"</span><span class="p">,</span><span class="w"> </span><span class="s">"Activity playgim"</span><span class="p">],</span>
+<span class="w">        </span><span class="n">quantities</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">id</span>
+<span class="w">        </span><span class="n">orderItems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">product</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">name</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">amount</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2268,18 +2304,18 @@ A Hot Chocolate beépített szűrés lehetőségének használatához a <code>Se
 <ol>
 <li>
 <p>Az első feladatban található <code>productsByCategory</code> hívás kiváltható, ha a <code>GetProducts</code> függvényünkre engedélyezzük a beépített szűrést.
-Tedd meg, majd teszteld egy olyan lekérdezéssel, ami kategóriák nevére szűr.
-A lekérdezés elkészítésében nagy segítségedre lesz a kódkiegészítés.
-A megoldás leadásakor a lekérdezést is le kell adnod <code>q3_1.txt</code> fájlban, ahol a <code>"Building Items"</code> kategóriára kell szűrnöd. A visszatérési adatok előállításakor az 1. Feladat 8-as pontja szerinti módon kell előállítani a választ.</p>
+    Tedd meg, majd teszteld egy olyan lekérdezéssel, ami kategóriák nevére szűr.
+    A lekérdezés elkészítésében nagy segítségedre lesz a kódkiegészítés.
+    A megoldás leadásakor a lekérdezést is le kell adnod <code>q3_1.txt</code> fájlban, ahol a <code>"Building Items"</code> kategóriára kell szűrnöd. A visszatérési adatok előállításakor az 1. Feladat 8-as pontja szerinti módon kell előállítani a választ.</p>
 <div class="admonition note">
 <p>A szűrésnek egyedi szintaxisa van.
 A lekérdezésben a kívánt elem után egy where kifejezésben adjuk meg, hogy milyen szűrőfeltételeket szeretnénk érvényesíteni.
 Itt a séma szerint kell megadni, hogy melyik értékekre szűrünk, szeretnénk-e kombinált feltételek mentén szűrni, stb.</p>
-<p></p><div class="highlight"><pre><span></span><code><span class="err">query</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="err">produc</span><span class="kc">ts</span><span class="w"> </span><span class="err">(where</span><span class="w"> </span><span class="err">..</span><span class="w"> </span><span class="err">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kc">na</span><span class="err">me</span>
-<span class="w">        </span><span class="err">ca</span><span class="kc">te</span><span class="err">gory</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="kc">na</span><span class="err">me</span>
+<p></p><div class="highlight"><pre><span></span><code><span class="k">query</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">products</span><span class="w"> </span><span class="p">(</span><span class="n">where</span><span class="w"> </span><span class="err">..</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">name</span>
+<span class="w">        </span><span class="n">category</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
@@ -2291,8 +2327,8 @@ Ehelyett rájuk van bízva, hogy mi szerint szeretnének szűrni a GraphQL nyelv
 </li>
 <li>
 <p>A második feladatod a rendezés és a lapozhatóság hozzáadása a <code>GetOrders</code> függvényhez. A <code>GetOrders</code> függvényt annotáld a megfelelő attribútumokkal, majd a GraphQL regisztrálásakor állítsd be a sorbarendezés és rendezés lehetőségeit. A kipróbáláshoz a lekérdezést módosítani kell, a lekérdezés összeállítása is a feladat része.
-A megoldás leadásakor a lekérdezést is le kell adnod <code>q3_2.txt</code> fájlban, ahol a lekérdezés 2 darab <code>Order</code>-t tartalmaz (lapozás következtében) és <code>id</code> alapján csökkenő sorrendben tenned őket.
-Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!</p>
+    A megoldás leadásakor a lekérdezést is le kell adnod <code>q3_2.txt</code> fájlban, ahol a lekérdezés 2 darab <code>Order</code>-t tartalmaz (lapozás következtében) és <code>id</code> alapján csökkenő sorrendben tenned őket.
+    Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!</p>
 <div class="admonition note">
 <p>A lapozhatóság rendkívül fontos tulajdonság lesz, amikor nagyméretű adatbázisokból kérünk le adatokat, hiszen teljes táblák elküldése és feldolgozása sem szerencsés. Ehelyett gyakori megoldás, hogy például 10-esével kéri le a kliens az adatokat és a következő oldalra navigálva kéri csak le a következő 10-et.</p>
 <p>A lapozható eredmények viszont már nem az adott entitásból álló listáiként jönnek le, hanem úgynevezett kollekciókban. Ezekről többet itt olvashatsz: <a href="https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination">https://chillicream.com/docs/hotchocolate/v16/fetching-data/pagination</a></p>
@@ -2311,17 +2347,17 @@ Figyelj rá, hogy a válasz a lentebb megadott formátumban érkezzen!</p>
 <span class="w">                            </span><span class="p">{</span>
 <span class="w">                                </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
 <span class="w">                                </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                                </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lego City harbour"</span><span class="p">,</span>
-<span class="w">                                </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">172268.75</span><span class="p">,</span>
-<span class="w">                                </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span>
+<span class="w">                                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lego City harbour"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mf">172268.75</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span>
 <span class="w">                                </span><span class="p">}</span>
 <span class="w">                            </span><span class="p">},</span>
 <span class="w">                            </span><span class="p">{</span>
 <span class="w">                                </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">                                </span><span class="nt">"product"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                                </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Activity playgim"</span><span class="p">,</span>
-<span class="w">                                </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">7488</span><span class="p">,</span>
-<span class="w">                                </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span>
+<span class="w">                                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Activity playgim"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="mi">7488</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"stock"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span>
 <span class="w">                                </span><span class="p">}</span>
 <span class="w">                            </span><span class="p">}</span>
 <span class="w">                        </span><span class="p">]</span>
@@ -2348,8 +2384,8 @@ Az 3. feladat első és második részében található lekérdezéseket mentsd 
           </path>
         </svg>
       </span>
-      <span title="2026. november 30. 12:50:01">
-        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. november 30. 12:50:01 CET"><span class="timeago" datetime="2026-11-30T12:50:01+01:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. november 30. 12:50:01 CET">2026-11-30</span>
+      <span title="2026. december 17. 02:17:15">
+        <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="2026. december 17. 02:17:15 CET"><span class="timeago" datetime="2026-12-17T02:17:15+01:00" locale="hu"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="2026. december 17. 02:17:15 CET">2026-12-17</span>
       </span>
     </span>
 
@@ -2365,6 +2401,8 @@ Az 3. feladat első és második részében található lekérdezéseket mentsd 
       <span>Szerzők</span>
       <nav><a href="https://github.com/AttilaHideg" target="_blank" rel="noopener noreferrer" class="md-author" title="@Solisar AUT">
           <img src="https://avatars.githubusercontent.com/u/18716114?v=4?size=72" alt="@Solisar AUT">
+        </a><a href="https://github.com/DiegoGomesDG" target="_blank" rel="noopener noreferrer" class="md-author" title="@Diego Gomes">
+          <img src="https://avatars.githubusercontent.com/u/116603912?u=6b0834c518815eabe87358d9a74c9ef130d847a9&amp;v=4?size=72" alt="@Diego Gomes">
         </a><a href="https://github.com/gb999" target="_blank" rel="noopener noreferrer" class="md-author" title="@Gábor Pallos">
           <img src="https://avatars.githubusercontent.com/u/48630952?u=79552f24d02f6b1d3ded57101bace33e3f5fcda6&amp;v=4?size=72" alt="@Gábor Pallos">
         </a><a href="https://github.com/imre-gabor" target="_blank" rel="noopener noreferrer" class="md-author" title="@Imre Gábor">
